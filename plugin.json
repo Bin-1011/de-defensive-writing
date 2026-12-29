@@ -1,14 +1,14 @@
 {
   "name": "de-defensive-writing",
-  "displayName": "De-Defensive Writing (学术与报告去防御润色)",
-  "version": "1.0.0",
-  "description": "Diagnose and eliminate over-defensive phrasing, strawman self-denials, paragraph-end retreating tails, and repetitive disclaimers in Chinese academic theses and professional reports while preserving 100% of substantive methodological rigor.",
+  "displayName": "De-Defensive & De-AIGC Writing (学术去防御与降AI润色)",
+  "version": "2.0.0",
+  "description": "Single full-pipeline academic polishing skill and Antigravity plugin for eliminating over-defensive phrasing and reducing AIGC detection signals in Chinese academic theses and English abstracts—with dual-mode routing (AIGC report-driven / blind scan), anti-colloquialism guardrails, and zero-dependency Python docx/verification tools.",
   "logo": "assets/logo.svg",
   "homepage": "https://github.com/Bin-1011/de-defensive-writing",
   "repository": "https://github.com/Bin-1011/de-defensive-writing",
   "suggestedPrompts": [
-    "检查这篇论文中的过度防御性表达，按章节逐批给出「原文 → 诊断 → 拟改写稿」对照",
-    "剔除文稿中的稻草人辩白、段尾找补句和跨章重复免责，保留全部实质数据与证据口径",
-    "对这份研究报告做去防御化润色，把连串消极否定句式改写为沉稳的正面条件陈述"
+    "结合这份知网 AIGC 检测报告单和论文 docx，先分析高 AI 风险章节与检测依据，再按优先级分批降 AI",
+    "对这篇论文做全篇盲扫：同时排查过度防御性表达与 5 类 AIGC 高危句式，保留全部引文与学术语体",
+    "用自带的零依赖脚本对改写前后文本做引文、字数守恒、AI 句架、口语词与突发性校验并无损写回新副本"
   ]
 }
