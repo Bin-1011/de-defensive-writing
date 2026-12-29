@@ -1,99 +1,70 @@
 ---
 name: de-defensive-writing
 description: >-
-  Unified academic polishing skill that eliminates over-defensive phrasing AND
-  reduces AIGC detection signals in Chinese academic theses, journal papers,
-  research reports, and English abstracts—while preserving 100% of substantive
-  rigor, citations, statistics, academic register, and .docx formatting.
-  Supports dual-mode routing (AIGC report ZIP/PDF driven vs. blind scan) and
-  ships zero-dependency Python tools for lossless .docx editing and automated
-  verification. Use when the user asks to remove defensive writing ("去防御",
-  "自我辩白", "段尾找补", "车轱辘免责"), reduce AI/AIGC detection rate ("降AI",
-  "降AIGC", "去AI味", "知网AIGC报告", "英文摘要降AI"), or polish AI-assisted
-  academic drafts. Does NOT provide plagiarism rewriting or similarity tuning.
+  Diagnoses and eliminates over-defensive phrasing, strawman self-denials,
+  paragraph-end retreating tails, cascading negative disclaimers, and repetitive
+  methodological apologies in Chinese academic theses, journal manuscripts, and
+  professional research reports—while strictly preserving 100% of substantive
+  evidence boundaries, statistics, denominators, citations, and formatting.
+  Use this skill when the user asks to remove defensive expressions ("去防御",
+  "防御性表达", "自我辩白", "段尾找补", "车轱辘免责", "审稿补丁腔") or wants
+  academic prose to sound calm, direct, and confident without overclaiming.
 ---
 
-# De-Defensive & De-AIGC Academic Writing (学术去防御与降 AI 润色)
+# De-Defensive Academic & Professional Writing (学术与报告去防御润色)
 
-## Core Principle & Non-Negotiable Guardrails
+## Core Principle: Strip Defensive Posture, Preserve Substantive Rigor
 
-**去防御 ≠ 夸大结论；降 AI ≠ 口语化或洗稿。** 本技能将焦虑的审稿补丁腔与机械的大模型生成腔，转化为沉稳、具体、克制的真人学术写作，同时严守三条硬红线：
+**去防御 ≠ 夸大结论。** 许多经过多轮审稿修改或 AI 辅助润色的中文论文与研究报告，常因作者或模型过度害怕“说满”而患上**过度防御综合征**：每写完一个正面论断就紧跟自我拆台的免责尾巴，或在全篇各章反复道歉、主动辩白没人指控的极端假设。
 
-1. **实质严谨红线**：统计数值、计算分母、样本量、日期、政策条文、核心论点、研究框架与文献引用编号 `[n]` **100% 保持不变**；严禁捏造文献、数据、案例或访谈记录。
-2. **学术语体雅正红线（Anti-Colloquialism）**：严禁为“降 AI / 拉高困惑度”走向网文口语或俗语化表达（如“插手”“拍脑袋”“一股脑”“栽在”“挡箭牌”“包打天下”“排座次”“走过场”“硬杠杠”）。目标文风应平实、具体、有主次推进感，贴合高水平中文实务学术论文与期刊论文标准。
-3. **范围边界**：本技能**不提供查重率分析、查重率提升或降重洗稿服务**；改写时严禁刻意通过生硬同义替换规避学术常规表述与法规固定口径。
-
----
-
-## Dual-Mode Automatic Routing (双模式自动路由)
-
-收到任务后，先判断用户提供了哪些输入材料：
-
-- **Mode A — 报告驱动模式（提供了 AIGC 检测报告单 ZIP / PDF）**：
-  1. 逐份解压并读取全部报告单（简洁版 + 全文版），提取：送检总字符数、全文 AI 特征值、前/中/后位置分布、各章节 AI 率与字符占比、显著（红）与疑似（棕）片段位置。
-  2. 先向用户汇报**核心问题诊断 + 高风险章节分布与 P0/P1/P2 优先级表**（不直接动笔改写）。
-  3. 收到用户确认后，按贡献度从高到低分批改写。
-- **Mode B — 无报告盲扫模式（仅提供 `.docx` / `.md` / 纯文本）**：
-  1. 使用 [docx_tools.py](./scripts/docx_tools.py) 提取全文并锁定实质红线清单。
-  2. 按下方「6 大核心病灶矩阵」对全篇做摸底扫描，输出分章问题分布表。
-  3. 收到用户确认后，按风险从高到低分批改写。
+本技能的目标是将**心虚辩白姿态**转化为**沉稳、直接、正面的学术条件陈述**，同时严守以下**不可松动的实质红线**：
+1. **数值与口径零改动**：绝不篡改统计数字、计算分母、样本量、日期、政策条文或文献引用编号。
+2. **因果与相关零混淆**：保留时间先后≠因果推断、覆盖广度≠核验深度、混杂政策因素不可剥离为单一工具净效应等实质界定。
+3. **结论绝不外推夸大**：去掉的是“重复辩白、自我贬低、稻草人否定与法务/公关免责腔”，而非真实的适用条件。
 
 ---
 
-## 6-Dimension Diagnostic Matrix
+## Five Canonical Patterns of Over-Defensive Writing
 
-详见两份渐进披露参考手册：
-- 过度防御病灶与修复后正反示范：[pattern-catalog.md](./references/pattern-catalog.md)
-- 5 类 AIGC 真实检测机制、反口语化清单与低消耗模型 SOP：[aigc-patterns.md](./references/aigc-patterns.md)
+详细正反对照示例与高频翻车章节模板见 [pattern-catalog.md](./references/pattern-catalog.md)。
 
-| 维度 | 病灶类型 | 核心识别信号 | 核心改写策略 |
-| :--- | :--- | :--- | :--- |
-| **1** | **过度防御性表达** | 稻草人辩白、段尾撤退/两头堵找补、跨章车轱辘免责、公关/法务补丁、贡献节自贬 | 删除稻草人否定与段尾找补；执行**首尾归位原则（Bookend Rule）**；**严禁改用高 AI 模板替代** |
-| **2** | **槽位填充式平行综述** | `[学者]从……切入，系统比较了……；……进一步指出……；这意味着……` 均等权重分号三连拼 | 按问题争点重组，拉出“详略不对称”与因果递进 |
-| **3** | **公文四字格对策排比** | 堆砌`权责闭合/动态平衡/精细化落地/双向关联并永久留痕`及镜像`一是/二是/三是` | 还原为具体部门、岗位与业务动作，打破镜像对称 |
-| **4** | **等长短句排比与表格电报串** | 字数几乎相等的四连短句排比；长表格单元格内分号隔开的纯名词短语串 | 合并因果主次拉高句长方差；表格改为自然短说明句 |
-| **5** | **多层矩阵元话语与跨节滑窗** | 绪论/导览密集铺排`3×3`路标；上节收尾 + 小节标题 + 下节总起拼成 270–300+ 字概括窗口 | 直接从具体业务矛盾切入，打断跨标题概括句叠加 |
-| **6** | **英文摘要分词悬垂模板** | 连续`Combining...`/`By decoupling...`/`Grounded in...`开篇、无空格破折号插入语、三动词轮换 | 全部改为主谓直陈句，混用长短句 |
+| 病灶类型 | 典型症状（高频信号词） | 改写策略 |
+| :--- | :--- | :--- |
+| **1. 稻草人式自我辩白** | 主动否认无人指控的极端立场：`本文不预设 X 必然优于既有方案`、`本研究不是双盲随机实验`、`不把缺失记录补写成理想流程`、`复杂不代表永远无法优化`、`不意味对全部个体实施无限追踪` | **直接删去稻草人否定**，改为正面陈述本文采用的研究视角、比较基准与分析焦点 |
+| **2. 段尾撤退与“两头堵”找补** | 正面讲完机制/案例后，段末自我拆台或双向找补：`这只是对单模块的观察，不等于整体有效`、`以上是按条件作的选择，不是已证的普遍成效`、`条件不足会缩小范围，但不会使已有记录失去意义`、`不据此认定机制必然成立或必然缺失` | **整句剔除段尾找补**；确属关键成立条件的，正面融入主句（`机制 X 的持续生效取决于条件 C`） |
+| **3. 跨章节车轱辘重复免责** | 同一条数据/方法局限（如“缺同口径基期成本数据不测算净节约”“各案例非对照组不作排名”“单次打通不外推全局”）在文献综述、研究设计、机制、案例、对策、结论重复 8～15 次 | **执行“首尾归位原则（Bookend Rule）”**：全篇共性方法论与数据边界仅在「研究设计/方法」和篇末「研究局限」各正面交代一次；中间章节与「研究贡献」节彻底删去车轱辘免责；同步清理小标题与《致谢》中的防御词 |
+| **4. 连串否定句式与底稿/公关腔** | 一段内叠用 3～5 个`不是……不等于……不能据此推定……本文不将其作为证据`、`目前不宜写成已证事实`，或插入公关/法务补丁（`风险分析不代表调研对象已实际发生故障`、`不排除内部存在更细致规则`、`具体实施须与法律法规衔接`） | 改写为**“证据支持范围 + 延伸前置条件”**的正面学术句式；**整句删除**公关与法务免责补丁 |
+| **5. 相邻段落与结论章跨节重复检讨** | 上一段末与下一段首复述同一条免责；或在“研究贡献”节末尾连写两大段局限，翻过标题到“研究局限”节又分四点重讲一遍 | **合并归位、一处说清**，让“研究贡献”节 100% 饱满正面，让“研究局限”节集中客观陈述一次 |
 
 ---
 
 ## Standardized 4-Step Execution Workflow
 
-### Step 1: 全文摸底与红线锁定
-1. 若为 `.docx`，先提取结构化 JSON 供精准定位：
-   ```bash
-   python3 ./scripts/docx_tools.py dump "<input.docx>" "<scratch/original.json>"
-   ```
-2. 列出不可松动的硬性红线（关键数据/分母、概念区分、章节编号、全部 `[n]` 引文集合）。
-3. **如已有报告（Mode A）**，必须读完压缩包内全部报告后再输出优先级方案；**如无报告（Mode B）**，输出 6 维度分章摸底表。等待用户确认范围与交互节奏后再进入改写。
+### Step 1: Full-Text Audit & Hard-Guardrail Inventory
+1. **通读全文**：完整提取待润色文档（Markdown、纯文本或 `.docx` 逐段文本），切勿只看摘要或局部片段。
+2. **锁定实质红线清单**：先列出文中所有不可松动的硬性证据口径（关键统计值与分母、不可外推的个案边界、特殊概念区分、全部文献引用编号集合）。
+3. **生成全篇病灶摸底表**：按章节统计残留防御表达的数量、密集度与主要病灶类型，向用户呈现全局路线图。
 
-### Step 2: 微批次改写（兼容低消耗模型防崩坏 SOP）
-- **单批容量上限**：长文稿必须拆分为 **1,500–3,200 字符/批**（约半章或 1 章），严禁单轮合并改写多章或偷懒缩写。
-- **保留 0% 安全区**：报告中未被标红且行文自然的实务分析段落保持原样，不无故大改。
-- **每批固定输出三要素**：
-  1. **修改前原文**（标注 `P[idx]` 或章节定位）
-  2. **修改后文本**（与原稿段落 `P[idx]` 一一对应）
-  3. **简短改动说明**（说明拆除了哪类防御/AI 特征、核对引文与学术语体情况）
-- 将审定批次保存为 JSON（`{"paras": {"123": "..."}, "tables": {"0": [[...]]}}`），详见 [aigc-patterns.md](./references/aigc-patterns.md) 的 SOP 章节。
+### Step 2: Interactive Section-by-Section Review
+- **长文稿（学位论文、长篇研究报告，≥ 3,000 字）**：**切忌静默改写全文或一次性倾倒上百条修改**。将全篇拆分为 3～5 个逻辑批次（如：摘要+绪论+文献综述 → 研究设计 → 机制/模型分析 → 案例/实证 → 建议+结论+致谢），每批逐条按以下格式呈现，等用户确认尺度后再进入下一批：
+  - **定位**（章节与段落）
+  - **原文**（加粗标出防御病灶）
+  - **诊断**（归入五大病灶中的哪一类）
+  - **拟改**（沉稳正面的去防御改写稿）
+- **短文稿（< 3,000 字）**：可一次性呈现摸底表与全部逐条对照稿，经用户确认后执行写入。
 
-### Step 3: 自动化多维度质检（必跑）
-每完成一批或全部批次后，运行零依赖校验脚本：
-```bash
-python3 ./scripts/verify_rewrite.py "<scratch/original.json>" "<scratch/batch_01.json>"
-```
-核验以下 5 项硬指标（任一失败必须返工修正后再进入下一步）：
-1. **引文角标零丢失/零篡改**（展开 `[1,2]`、`[3-5]` 集合严格相等）；
-2. **篇幅守恒**（默认字符比处于 `[0.90, 1.10]`，可用 `--min-ratio`/`--max-ratio` 调整）；
-3. **高危防御与 AI 句架黑名单命中显著清零**；
-4. **学术口语化黑名单 `0` 命中**；
-5. **句长突发性达标且无连续 4 个等长短分句排比**。
+### Step 3: Format-Preserving Output (New Copy)
+1. **默认输出全新副本**（如 `*_去防御定稿.docx` 或 `*_de_defensive.md`），不原地覆盖用户原稿（除非用户明确要求原地修改）。
+2. **处理 `.docx` 时的格式保护规范**：
+   - 修改段落文本时，完整保留原有 `<w:pPr>`、首个非上标 `<w:rPr>`（字号/字体/颜色）以及段落内的书签（`<w:bookmarkStart>` / `<w:bookmarkEnd>`）；
+   - 自动保持文内文献引用标记（如 `[1]`、`[2,5]`）为上标（`<w:vertAlign w:val="superscript"/>`）；
+   - 若微调了含防御词的小标题（如把过多出现“证据边界/适用限度”的标题改为正面学术标题），**原位同步更新目录（TOC）对应条目文字**，保留原有 `PAGEREF` 域代码与缓存页码，并确保 `word/settings.xml` 启用 `<w:updateFields w:val="true"/>`；
+   - 保持工作区整洁，将临时处理与校验脚本放在临时/scratch 目录，不遗留脚本在用户文档目录中。
 
-### Step 4: 无损回写新副本与结构校验
-```bash
-python3 ./scripts/docx_tools.py apply "<input.docx>" "<scratch/rewrites_dir>" "<output_new.docx>"
-python3 ./scripts/docx_tools.py inspect "<output_new.docx>"
-```
-- 默认输出**全新副本**，绝不原地覆盖用户原稿；
-- 自动保护 `<w:pPr>`、首个非上标 `<w:rPr>`、书签、嵌入图形（拒绝覆盖含 `<w:drawing>`/`<w:pict>` 的段落）、OOXML 命名空间（无 `ns0:` 污染）以及 `[n]` 上标格式；
-- 若在 `toc_sync` 中指定了微调后的标题，自动原位同步目录文字并在 `word/settings.xml` 启用 `<w:updateFields w:val="true"/>`；
-- 提醒用户在 Word / WPS 中右键目录执行“更新域 → 只更新页码”后送检复测。
+### Step 4: Dual Automated Verification
+写入新副本后，必须执行双重核验并向用户汇报结果：
+1. **去防御清零校验**：断言本次已确认清理的所有标志性防御句式在定稿中 **0 出现**。
+2. **实质严谨与格式完好校验**：
+   - 断言 Step 1 锁定的全部实质红线（统计口径、分母、关键区分）**100% 留存**；
+   - 断言全部文献引用编号无遗漏、格式统一（如上标）；
+   - 若为 `.docx`，校验全部 XML/rels 解析无误、无 `ns0:` 命名空间污染、目录与正文标题 1:1 对应且图表书签完好。
