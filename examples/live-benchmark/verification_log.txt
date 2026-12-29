@@ -1,0 +1,6 @@
+=== Verifying batch_01.json ===
+  Chars: old=4394, new=4388, ratio=0.999 (target 0.90..1.10)
+  Defensive/AI patterns: old=20 -> new=0
+  Colloquial hits: 0
+  EN burstiness: std=9.21 words, sentences=11
+  CN burstiness: std=23.91 chars, clauses=42, isometric_4_flag=False
