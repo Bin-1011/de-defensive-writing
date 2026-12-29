@@ -43,6 +43,13 @@ de-defensive-writing/
 ├── assets/logo.svg                                     # 插件图标
 ├── README.md                                           # 双语说明文档
 ├── LICENSE                                             # MIT 许可证
+├── examples/
+│   └── live-benchmark/                                 # 真实端到端对比实测与复现日志
+│       ├── 01_original.md                              # 基线初稿（含中英文摘要与表格）
+│       ├── 02_optimized.md                             # 应用 v2.0.0 优化后的稿件
+│       ├── 03_comparison.md                            # 实测指标对比与逐段诊断报告
+│       ├── original.json / batch_01.json               # 可复现脚本输入数据
+│       └── verification_log.txt                        # verify_rewrite.py --strict 原始输出
 └── skills/
     └── de-defensive-writing/
         ├── SKILL.md                                    # 核心指令、双模式路由与四步工作流
